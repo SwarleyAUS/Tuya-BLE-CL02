@@ -29,12 +29,7 @@
 
 <h2 align="center">Installation</h2>
 <p align="center">
-  To install, add this repository to your Home Assistant marketplace & install the integration.
-</p>
-<p align="center">
-  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=ShonP40&repository=Tuya-BLE&category=integration">
-    <img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="HACS">
-  </a>
+  Add this github project as a custom repository by using 'Add from link' in the HAOS Marketplace (formerly HACS)
 </p>
 
 <h2 align="center">Configuration & Setup</h2>
@@ -140,13 +135,13 @@
     <tr>
       <td>Smart Locks<br>(ms)</td>
       <td>Smart Lock</td>
-      <td>'ludzroix', 'isk2p555'</td>
+      <td>'ludzroix', 'isk2p555', 'zb5ogsvg'</td>
       <td>Allows lock/unlock control and status monitoring.</td>
     </tr>
     <tr>
       <td rowspan="2">Smart Locks<br>(jtmspro)</td>
       <td>Raykube A1 Ultra / A1 Pro Max / CTL20H SmartLock / HL Knob-2 / MYPIN HS0358 / j3n6jw2y Smart Lock / EC-LOCK (BAFUWEIY) / Evanshow Smart Lock / K5 Smart Key Box</td>
-      <td>'rlyxv7pe', 'hc7n0urm', 'y2yaegze', 'ikphogdj', 'c6hfl8bt', 'j3n6jw2y', 'vsf3sqif', 'n1qxwwic', 'qymgyczo', '2ufqcqqi'</td>
+      <td>'rlyxv7pe', 'hc7n0urm', 'y2yaegze', 'ikphogdj', 'c6hfl8bt', 'j3n6jw2y', 'vsf3sqif', 'n1qxwwic', 'qymgyczo', '2ufqcqqi', 'zb5ogsvg'</td>
       <td>Allows lock/unlock control and status monitoring.</td>
     </tr>
     <tr>
