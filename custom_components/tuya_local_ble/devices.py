@@ -271,6 +271,10 @@ devices_database: dict[str, TuyaBLECategoryInfo] = {
             TuyaBLEProductInfo(
                 name="K5 Smart Key Box",
             ),
+            "zb5ogsvg":  # Aliexpress Door Lock
+            TuyaBLEProductInfo(
+                name="CL02ML Smart Knob Lock",
+            ),
         },
     ),
     "szjqr": TuyaBLECategoryInfo(

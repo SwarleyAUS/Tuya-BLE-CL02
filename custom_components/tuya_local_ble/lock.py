@@ -141,6 +141,24 @@ mapping: dict[str, TuyaBLECategoryLockMapping] = {
                     ),
                 ),
             ],
+            "zb5ogsvg":  # Aliexpress Door Lock
+            [
+                TuyaBLELockMapping(
+                    # Integration-side trigger; on the wire the unlock is a
+                    # DP71 V4 write built from ble_unlock_check.
+                    dp_id_unlock=6,
+                    dp_id_lock=46,
+                    # DP47 lock_motor_state: False = locked (verified).
+                    dp_id=47,
+                    value_means_locked=False,
+                    dp_id_nop=52,
+                    keep_connect=False,
+                    keep_connect_timer=60,
+                    description=LockEntityDescription(
+                        key="manual_lock"
+                    ),
+                ),
+            ],
             "ikphogdj":  # HL Knob-2, TuyaOS FD50 transport
             [
                 TuyaBLELockMapping(

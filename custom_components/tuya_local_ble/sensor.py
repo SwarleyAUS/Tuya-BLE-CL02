@@ -281,6 +281,13 @@ mapping: dict[str, TuyaBLECategorySensorMapping] = {
                     dp_id=8,
                 ),
             ],
+            "zb5ogsvg":  #Aliexpress Door Lock
+            [
+                TuyaBLEBatteryMapping(
+                    # dp 8 (residual_electricity), 0-100 %.
+                    dp_id=8,
+                ),
+            ],
             "ikphogdj":  # HL Knob-2, TuyaOS FD50 lock
             [
                 TuyaBLEBatteryMapping(
