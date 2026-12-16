@@ -1446,7 +1446,7 @@ class TuyaBLEDevice:
         DP47 lock-state pushes. Frames it cannot consume exactly fall back to
         the heuristic `_parse_raykube_datapoints_v4`.
         """
-        if self.product_id in ("hc7n0urm", "y2yaegze", "nglqaett", "qymgyczo", "2ufqcqqi"):
+        if self.product_id in ("hc7n0urm", "y2yaegze", "nglqaett", "qymgyczo", "2ufqcqqi", "zb5ogsvg"):
             if not self._parse_fd50_v4_report(data):
                 self._parse_raykube_datapoints_v4(data)
             return
@@ -2143,7 +2143,7 @@ class TuyaBLEDevice:
             data += pack(">BBB", dp.id, int(dp.type.value), len(value))
             data += value
 
-        if self.product_id in ("hc7n0urm", "y2yaegze", "nglqaett", "qymgyczo", "2ufqcqqi"):
+        if self.product_id in ("hc7n0urm", "y2yaegze", "nglqaett", "qymgyczo", "2ufqcqqi", "zb5ogsvg"):
             if 6 in datapoint_ids:
                 # Raykube A1 Ultra / TuyaOS FD50 remote unlock command captured
                 # from the official app. It is built from the per-device
@@ -2257,7 +2257,7 @@ class TuyaBLEDevice:
         if not self.ble_unlock_check:
             raise TuyaBLEDeviceError(
                 "This TuyaOS FD50 lock (Raykube/hc7n0urm, ikphogdj, "
-                "c6hfl8bt, nglqaett, qymgyczo) requires the device-specific ble_unlock_check "
+                "c6hfl8bt, nglqaett, qymgyczo, zb5ogsvg) requires the device-specific ble_unlock_check "
                 "value in tuya_local_ble/devices.json"
             )
 
@@ -2331,7 +2331,7 @@ class TuyaBLEDevice:
         """Send new values of datapoints to the device."""
         if self.product_id == "hc7n0urm" and (6 in datapoint_ids or 46 in datapoint_ids):
             self._raykube_note_command()
-        if self.product_id in ("hc7n0urm", "y2yaegze", "nglqaett", "qymgyczo", "2ufqcqqi") and 6 in datapoint_ids:
+        if self.product_id in ("hc7n0urm", "y2yaegze", "nglqaett", "qymgyczo", "2ufqcqqi" ,"zb5ogsvg") and 6 in datapoint_ids:
             # This battery lock may be disconnected after Home Assistant startup,
             # so protocol_version can still be unknown here. The FD50 V4 path
             # establishes BLE connection and performs DEVICE_INFO/PAIR on demand.
@@ -2342,7 +2342,7 @@ class TuyaBLEDevice:
         if self.product_id == "nglqaett" and set(datapoint_ids).issubset({31, 33, 36}):
             await self._send_datapoints_v3(datapoint_ids)
             return
-        if self.product_id in ("hc7n0urm", "y2yaegze", "qymgyczo", "2ufqcqqi") and 46 in datapoint_ids:
+        if self.product_id in ("hc7n0urm", "y2yaegze", "qymgyczo", "2ufqcqqi", "zb5ogsvg") and 46 in datapoint_ids:
             # Candidate physical lock command; allow on-demand connect.
             await self._send_datapoints_v3(datapoint_ids)
             self.release_idle_link_soon()
